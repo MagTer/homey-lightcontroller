@@ -14,7 +14,7 @@
     "date-holidays": "^3.27.0",
     "homey": "^4.2.0",
     "suncalc": "^1.9.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
