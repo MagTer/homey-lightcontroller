@@ -22,6 +22,11 @@ vitest.config.ts
 # Build / dev scripts
 scripts/
 
+# Repository files
+.github/
+AGENTS.md
+CLAUDE.md
+
 # Misc configs
 tsconfig.json
 .mcp.json

@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # One pull request per run for the version updates of all actions.
+    groups:
+      actions:
+        patterns: ["*"]
+    # A release is proposed once it is 7 days old. 7 was chosen by hand, not measured.
+    cooldown:
+      default-days: 7
+    # Patch and minor only. Major bumps are a deliberate change (operator, 2026-11-07).
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
