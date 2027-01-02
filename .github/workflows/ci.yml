@@ -1,0 +1,48 @@
+# The `test` check: every verification command of AGENTS.md.
+#
+# No paths filter on purpose: a check that is to be required must report on every
+# pull request, or the branch locks.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # No install scripts: nothing the gates run needs them (measured 2027-01-02, all of
+      # them pass after this install in node:24.21.0-slim).
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: npm test
+
+      # app.json is generated and not tracked, and the Homey CLI refuses a folder without
+      # one, so a fresh checkout is given the compose file as its starting point.
+      - name: Homey publish validation
+        run: |
+          cp .homeycompose/app.json app.json
+          npm run validate
