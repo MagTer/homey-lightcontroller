@@ -25,15 +25,20 @@ npm run validate                          # store images, then homey app validat
 Push a branch and open a pull request; do not push to `main`. The check `test` must pass on
 its head. `.github/workflows/agent-review.yml` is the model review, agent-config's
 `templates/agent-review.yml` copied unchanged: change the template and copy it, never this
-file alone. It runs from the copy on `main` once the owner has set its token and Actions
-policy. What GitHub enforces today is read, not assumed: the `repo-baseline` skill.
+file alone, except for a pin Dependabot moves, which is merged like any other pin. It runs
+from the copy on `main` once the owner has set its token and Actions policy. What GitHub
+enforces today is read, not assumed: the `repo-baseline` skill.
 
 ## Things that pass silently
 
+- **No test runs `app.ts`.** It is type checked only. `FlowCards`, `AppInit`, `AppSettings` and
+  `LuxSensorReading` under `tests/api/` hold hand-written copies of parts of it, so a fault in
+  `app.ts` leaves every test green. Change the copy with the original, and try the app itself.
 - **`app.json` is generated and not tracked.** Edit `.homeycompose/**`; the Homey CLI
   composes `app.json` from it and overwrites what is there. It also refuses to validate or build
   a folder without an `app.json`, which is why the copy above comes first.
 - **`test/` is not run.** Vitest reads `tests/` only, so a test placed in `test/` is type
   checked and never executed.
 - **A new file in the root can end up in the app.** List what is not part of it in
-  `.homeyignore`.
+  `.homeyignore`. That does not hold for TypeScript: the build still contains a compiled
+  `test/` and `tests/`, though both are listed (seen 2027-01-02).
